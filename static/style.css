@@ -1,0 +1,453 @@
+:root {
+    --core-color: #00e5ff;
+    --ring-color: rgba(0, 229, 255, 0.4);
+    --bg-dark: #020508;
+    --panel-bg: rgba(2, 10, 15, 0.85);
+    --text-color: #00e5ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+    font-family: 'Orbitron', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #051420 0%, var(--bg-dark) 100%);
+}
+
+.jarvis-container {
+    width: 90%;
+    max-width: 1100px;
+    height: 85vh;
+    border: 1px solid var(--ring-color);
+    border-radius: 15px;
+    background: var(--panel-bg);
+    box-shadow: 0 0 40px rgba(0, 229, 255, 0.15), inset 0 0 20px rgba(0, 229, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.3);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.header h2 {
+    letter-spacing: 4px;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-shadow: 0 0 15px var(--core-color);
+}
+
+.status-indicator {
+    font-size: 0.85rem;
+    color: #0f0;
+    text-shadow: 0 0 8px #0f0;
+    letter-spacing: 2px;
+    animation: blink 2.5s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.main-display {
+    flex: 1;
+    display: flex;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* AI Orb Animation */
+.ai-orb {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ai-orb.listening {
+    transform: scale(1.15);
+}
+
+.ai-orb.listening .orb-core {
+    box-shadow: 0 0 60px 25px var(--core-color);
+    background: #e6ffff;
+    animation: pulse-core 1s infinite alternate;
+}
+
+.ai-orb.listening .orb-ring {
+    border-color: #fff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes pulse-core {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.05);
+    }
+}
+
+.orb-core {
+    width: 70px;
+    height: 70px;
+    background: var(--core-color);
+    border-radius: 50%;
+    box-shadow: 0 0 40px 15px var(--core-color);
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.orb-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid var(--core-color);
+    box-shadow: 0 0 15px var(--ring-color), inset 0 0 10px var(--ring-color);
+    transition: all 0.3s ease;
+}
+
+.ring1 {
+    width: 170px;
+    height: 170px;
+    animation: spin 5s linear infinite;
+    border-top: 3px solid transparent;
+    border-bottom: 1px solid transparent;
+}
+
+.ring2 {
+    width: 230px;
+    height: 230px;
+    animation: spin-reverse 8s linear infinite;
+    border-right: 3px solid transparent;
+    border-left: 2px solid transparent;
+}
+
+.ring3 {
+    width: 290px;
+    height: 290px;
+    animation: spin 12s linear infinite;
+    border-bottom: 2px solid transparent;
+    opacity: 0.6;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spin-reverse {
+    100% {
+        transform: rotate(-360deg);
+    }
+}
+
+/* Chat Area */
+.chat-area {
+    flex: 1.2;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 12px;
+    padding: 25px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
+    position: relative;
+}
+
+.chat-area::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.chat-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-area::-webkit-scrollbar-track {
+    background: rgba(0, 229, 255, 0.05);
+}
+
+.chat-area::-webkit-scrollbar-thumb {
+    background: var(--core-color);
+    border-radius: 3px;
+}
+
+.message {
+    padding: 12px 18px;
+    border-radius: 8px;
+    max-width: 85%;
+    animation: fadeIn 0.4s ease-out forwards;
+    letter-spacing: 1px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.95rem;
+    z-index: 1;
+    position: relative;
+    line-height: 1.4;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.user-message {
+    align-self: flex-end;
+    background: rgba(0, 229, 255, 0.1);
+    border-right: 3px solid var(--core-color);
+    color: #e0ffff;
+}
+
+.ai-message {
+    align-self: flex-start;
+    background: rgba(0, 0, 0, 0.7);
+    border-left: 3px solid var(--core-color);
+    color: var(--core-color);
+}
+
+.action-message {
+    align-self: center;
+    background: rgba(0, 255, 0, 0.05);
+    border: 1px solid rgba(0, 255, 0, 0.5);
+    color: #0f0;
+    text-align: center;
+    font-size: 0.85em;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.mic-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(0, 10, 15, 0.5);
+    border: 2px solid var(--core-color);
+    color: var(--core-color);
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 0 20px var(--ring-color);
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.mic-btn::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 50%;
+    animation: spin 10s linear infinite;
+}
+
+.mic-btn:hover {
+    background: rgba(0, 229, 255, 0.15);
+    box-shadow: 0 0 30px var(--core-color);
+    transform: scale(1.05);
+}
+
+.mic-btn.active {
+    background: var(--core-color);
+    color: #000;
+    box-shadow: 0 0 40px var(--core-color);
+    animation: mic-pulse 1s infinite alternate;
+}
+
+.mic-btn.active::before {
+    display: none;
+}
+
+@keyframes mic-pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 20px var(--core-color);
+    }
+
+    100% {
+        transform: scale(1.1);
+        box-shadow: 0 0 60px var(--core-color);
+    }
+}
+
+.recording-status {
+    margin-top: 15px;
+    font-size: 1rem;
+    color: var(--core-color);
+    letter-spacing: 3px;
+    animation: blink 1s infinite;
+    text-transform: uppercase;
+}
+
+.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Settings System */
+.settings-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: var(--core-color);
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.3s ease;
+}
+
+.settings-btn:hover {
+    transform: rotate(90deg) scale(1.1);
+    text-shadow: 0 0 10px var(--core-color);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.modal.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.modal-content {
+    background: rgba(2, 10, 15, 0.95);
+    border: 1px solid var(--core-color);
+    border-radius: 15px;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.2);
+    text-align: center;
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--core-color);
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--core-color);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+}
+
+.save-btn {
+    width: 100%;
+    padding: 12px;
+    background: rgba(0, 229, 255, 0.1);
+    color: var(--core-color);
+    border: 1px solid var(--core-color);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+}
+
+.save-btn:hover {
+    background: var(--core-color);
+    color: #000;
+    box-shadow: 0 0 20px var(--core-color);
+}

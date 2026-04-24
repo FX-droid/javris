@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS System UI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Settings Button -->
+    <button id="settings-btn" class="settings-btn">
+        <i class="fa-solid fa-gear"></i>
+    </button>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>JARVIS CONFIGURATION</h3>
+            <div class="input-group">
+                <label for="api-key-input">Gemini API Key</label>
+                <input type="password" id="api-key-input" placeholder="Enter API Key...">
+            </div>
+            <div class="input-group">
+                <label for="model-input">Model Name</label>
+                <input type="text" id="model-input" value="gemini-2.5-flash">
+            </div>
+            <button id="save-settings-btn" class="save-btn">Save & Start</button>
+        </div>
+    </div>
+
+    <div class="jarvis-container">
+        <div class="header">
+            <h2>J.A.R.V.I.S. INTERFACE</h2>
+            <div class="status-indicator">SYSTEM ONLINE</div>
+        </div>
+
+        <div class="main-display">
+            <div id="ai-orb" class="ai-orb">
+                <div class="orb-core"></div>
+                <div class="orb-ring ring1"></div>
+                <div class="orb-ring ring2"></div>
+                <div class="orb-ring ring3"></div>
+            </div>
+
+            <div class="chat-area" id="chatbox">
+                <div class="message ai-message">System initialized. Awaiting commands, sir.</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="mic-btn" class="mic-btn">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+            <div id="recording-status" class="recording-status hidden">Listening...</div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
